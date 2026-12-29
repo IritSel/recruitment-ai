@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import QaDemoBanner from "../../../components/QaDemoBanner";
+import CandidateJobsTabs from "../../../components/CandidateJobsTabs";
 import JobsBoard from "../../../components/JobsBoard";
 import {useSiteLanguage} from "../../../components/useSiteLanguage";
 
@@ -11,12 +12,11 @@ export default function CandidateAllJobs(){
   <nav className="nav">
    <Link className="brand" href="/">HOW?</Link>
    <div className="navlinks candidateTabs">
-    <Link href="/candidate/jobs">{en?"For me":"משרות בשבילי"}</Link>
-    <b>{en?"All jobs":"כל המשרות"}</b>
+    <b>{en?"Jobs":"משרות"}</b>
     <Link href="/candidate/applications">{en?"My applications":"המועמדויות שלי"}</Link>
     <Link href="/candidate/profile">{en?"My profile":"הפרופיל שלי"}</Link>
    </div>
   </nav>
-  <JobsBoard candidateContext/>
+  <CandidateJobsTabs active="all"/><JobsBoard candidateContext/>
  </main>;
 }
