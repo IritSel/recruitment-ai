@@ -71,8 +71,8 @@ export default function Applications(){
  useEffect(()=>{
   try{const saved=JSON.parse(localStorage.getItem(slotDraftKey)||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))setSelectedSlots(saved)}catch{}
   const refresh=()=>{try{const context=JSON.parse(sessionStorage.getItem("qa-demo-context")||"null");const active=context?.kind==="demo"&&context?.role==="candidate";setQa(active);const entries=active?load():[];setItems(entries);setActions(active?loadQaActions(entries):[])}catch{setItems([])}};
-  refresh();window.addEventListener("focus",refresh);window.addEventListener("storage",refresh);
-  return()=>{window.removeEventListener("focus",refresh);window.removeEventListener("storage",refresh)}
+  refresh();window.addEventListener("focus",refresh);window.addEventListener("storage",refresh);window.addEventListener("how-qa-actions-updated",refresh);
+  return()=>{window.removeEventListener("focus",refresh);window.removeEventListener("storage",refresh);window.removeEventListener("how-qa-actions-updated",refresh)}
  },[]);
 
  function chooseSlot(actionId:string,index:number){setSelectedSlots(p=>{const next={...p,[actionId]:index};try{localStorage.setItem(slotDraftKey,JSON.stringify(next))}catch{}return next})}
@@ -85,7 +85,7 @@ export default function Applications(){
    const list:QaAction[]=Array.isArray(raw)?raw:[];
    const next=list.map(x=>x.id===action.id?{...x,status,recruiterConfirmedAt:undefined,selectedSlot:status==="accepted"?slot:undefined,response:status==="answered"?value:status==="declined"?"המועמדת ביקשה הצעת מועדים נוספים":"המועמדת בחרה מועד ואישרה את הראיון"}:x);
    localStorage.setItem(actionKey,JSON.stringify(next));
-   setActions(next);
+   setActions(next);window.dispatchEvent(new Event("how-qa-actions-updated"));
   }catch{}
  }
 
